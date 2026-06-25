@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/css-ipfs-backend/^1.0.0/components/context.jsonld"
+  ],
+  "comment": "Suffix-based identifiers using an IPFS-aware mapper that reads directory listings from IPFS MFS instead of the local filesystem.",
+  "@graph": [
+    {
+      "@id": "urn:solid-server:default:IdentifierStrategy",
+      "@type": "SingleRootIdentifierStrategy",
+      "baseUrl": { "@id": "urn:solid-server:default:variable:baseUrl" }
+    },
+    {
+      "comment": "Only required when pod creation is enabled.",
+      "@id": "urn:solid-server:default:IdentifierGenerator",
+      "@type": "SuffixIdentifierGenerator",
+      "base": { "@id": "urn:solid-server:default:variable:baseUrl" }
+    },
+    {
+      "comment": "IPFS-aware file identifier mapper that resolves $-extension files via IPFS MFS.",
+      "@id": "urn:solid-server:default:FileIdentifierMapper",
+      "@type": "IpfsExtensionBasedMapper",
+      "base": { "@id": "urn:solid-server:default:variable:baseUrl" },
+      "rootFilepath": { "@id": "urn:solid-server:default:variable:rootFilePath" },
+      "ipfsHelper": { "@id": "urn:solid-server:default:IpfsHelper" }
+    }
+  ]
+}

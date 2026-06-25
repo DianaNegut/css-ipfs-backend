@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/css-ipfs-backend/^1.0.0/components/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "comment": "Connects to an external Kubo (IPFS) node over its HTTP API.",
+      "@id": "urn:solid-server:default:IpfsHelper",
+      "@type": "IpfsHelper",
+      "url": "http://127.0.0.1:5001",
+      "privateNetwork": false
+    },
+    {
+      "comment": "Stores resources on IPFS using the Mutable File System (MFS).",
+      "@id": "urn:solid-server:default:IpfsDataAccessor",
+      "@type": "IpfsDataAccessor",
+      "resourceMapper": { "@id": "urn:solid-server:default:FileIdentifierMapper" },
+      "ipfsHelper": { "@id": "urn:solid-server:default:IpfsHelper" }
+    },
+    {
+      "comment": "A DataAccessorBasedStore backed by IPFS.",
+      "@id": "urn:solid-server:default:ResourceStore_Backend",
+      "@type": "DataAccessorBasedStore",
+      "identifierStrategy": { "@id": "urn:solid-server:default:IdentifierStrategy" },
+      "auxiliaryStrategy": { "@id": "urn:solid-server:default:AuxiliaryStrategy" },
+      "accessor": { "@id": "urn:solid-server:default:IpfsDataAccessor" },
+      "metadataStrategy": { "@id": "urn:solid-server:default:MetadataStrategy" }
+    }
+  ]
+}
